@@ -1,4 +1,3 @@
-@import "devicon/devicon.min.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,7 +11,7 @@
   body {
     background-color: var(--ink-black);
     color: var(--paper-default);
-    font-family: 'DM Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     overflow-x: hidden;
     user-select: none; /* Make website unselectable */
     -webkit-user-select: none;
@@ -48,7 +47,7 @@
 
   /* Typography */
   h1, h2, h3 {
-    font-family: 'Zen Old Mincho', serif;
+    font-family: 'Space Grotesk', sans-serif;
     letter-spacing: -0.03em;
     line-height: 0.95;
     text-transform: lowercase;

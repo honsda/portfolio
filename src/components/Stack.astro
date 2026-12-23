@@ -1,53 +1,54 @@
 ---
 import StackCLI from './StackCLI.svelte';
+import { Icon } from 'astro-icon/components';
 
 const stack = [
   {
     category: "Frameworks",
     items: [
-      { name: "Svelte", icon: "devicon-svelte-plain", highlighted: true },
-      { name: "Astro", icon: "devicon-astro-plain", highlighted: true },
-      { name: "Vue.js", icon: "devicon-vuejs-plain", highlighted: true },
-      { name: "React", icon: "devicon-react-original", highlighted: true }
+      { name: "Svelte", icon: "logos:svelte-icon", highlighted: true },
+      { name: "Astro", icon: "logos:astro-icon", highlighted: true },
+      { name: "Vue.js", icon: "logos:vue", highlighted: true },
+      { name: "React", icon: "logos:react", highlighted: true }
     ]
   },
   {
     category: "Language",
     items: [
-      { name: "TypeScript", icon: "devicon-typescript-plain", highlighted: true },
-      { name: "JavaScript", icon: "devicon-javascript-plain" },
-      { name: "Python", icon: "devicon-python-plain" },
-      { name: "C++", icon: "devicon-cplusplus-plain" },
-      { name: "Java", icon: "devicon-java-plain" }
+      { name: "TypeScript", icon: "logos:typescript-icon", highlighted: true },
+      { name: "JavaScript", icon: "logos:javascript" },
+      { name: "Python", icon: "logos:python" },
+      { name: "C++", icon: "logos:c-plusplus" },
+      { name: "Java", icon: "logos:java" }
     ]
   },
   {
     category: "Mapping",
     items: [
-      { name: "MapLibre", icon: "devicon-matcha-plain", highlighted: true },
-      { name: "QGIS", icon: "devicon-qgis-plain", highlighted: true }
+      { name: "MapLibre", icon: "simple-icons:maplibre", highlighted: true },
+      { name: "QGIS", icon: "simple-icons:qgis", highlighted: true }
     ]
   },
   {
     category: "Design",
     items: [
-      { name: "Figma", icon: "devicon-figma-plain", highlighted: true }
+      { name: "Figma", icon: "logos:figma", highlighted: true }
     ]
   },
   {
     category: "Tooling",
     items: [
-      { name: "Git", icon: "devicon-git-plain" },
-      { name: "GitHub", icon: "devicon-github-original" }
+      { name: "Git", icon: "logos:git-icon" },
+      { name: "GitHub", icon: "logos:github-icon" }
     ]
   },
   {
     category: "AI Workflow",
     dimmed: true,
     items: [
-      { name: "Claude", icon: "devicon-anthropic-plain" },
-      { name: "Gemini CLI", icon: "devicon-google-plain" },
-      { name: "Kimi", icon: "devicon-moon-plain" }
+      { name: "Claude", icon: "logos:anthropic-icon" },
+      { name: "Gemini CLI", icon: "logos:google-gemini" },
+      { name: "Kimi", icon: "logos:kimi-icon" }
     ]
   }
 ];
@@ -82,7 +83,7 @@ const stack = [
                   ? 'text-[#444450]' 
                   : (item.highlighted ? 'text-paper-mid group-hover:text-paper' : 'text-[#bbbbbb]')
               }`}>
-                <i class={`${item.icon} text-[14px]`}></i>
+                <Icon name={item.icon} class="w-4 h-4" />
                 <span>{item.name}</span>
               </div>
             ))}

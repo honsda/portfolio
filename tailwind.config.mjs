@@ -26,8 +26,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Zen Old Mincho"', 'serif'],
-        mono: ['"DM Mono"', 'monospace'],
+        display: ['"Space Grotesk"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },

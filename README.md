@@ -1,13 +1,24 @@
 # honsda Portfolio
 
-A minimalist developer portfolio built with Astro, Svelte, and Tailwind CSS.
+Personal portfolio built with Astro, Svelte, and Tailwind CSS. Served at `https://honsda.github.io/portfolio/`.
+
+## Structure
+
+- `src/pages/index.astro` — single-page composition
+- `src/components/` — Astro sections + Svelte islands (cursor, leaves, marquee, stack CLI, project cards)
+- `src/data/site.ts` — shared contact links and email
+- `src/lib/clipboard.ts` — click-to-copy email & Discord username behavior
+- `public/assets/` — insignia and ink mountain artwork
+
+## Development
+
+```sh
+npm install
+npm run dev     # local dev server
+npm run build   # static build to ./dist
+npm run preview # preview the production build
+```
 
 ## Deployment
 
-The project is configured to be hosted at `honsda.github.io/portfolio/`.
-
-### Configuration Notes
-- `astro.config.mjs` includes `site` and `base` settings for GitHub Pages.
-- Asset paths are dynamically prefixed using `import.meta.env.BASE_URL` to ensure they load correctly in the subdirectory.
-
-To deploy, build the project and push the `dist/` folder to the `gh-pages` branch.
+`astro.config.mjs` sets `site: 'https://honsda.github.io'` and `base: '/portfolio'`. Pushes to `main` build and deploy `dist/` through the GitHub Pages workflow in `.github/workflows/deploy.yml`.

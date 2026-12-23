@@ -1,10 +1,10 @@
 ---
+import { site } from '../data/site';
 ---
 <div class="border-t border-white/5 bg-ink-black py-8">
   <div class="max-w-[1440px] mx-auto px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
     <p class="font-mono text-[10.5px] text-[#aaaaaa] leading-relaxed max-w-xl">
-      Based in Surabaya, Indonesia. Designing and building web experiences — 
-      aiming to be a fullstack dev, makes cool stuff, yea
+      Computer engineering student at ITS and frontend developer. I build considered web experiences across frameworks, mapping tools, language projects, design systems, and embedded/robotics experiments.
     </p>
 
     <div class="flex items-center gap-4">
@@ -16,31 +16,17 @@
       </a>
       <button 
         id="copy-email-strip"
-        data-email="moehd.abdullah@gmail.com"
+        data-email={site.email}
         class="border border-paper-ghost text-paper-ghost font-mono text-[9px] uppercase tracking-[0.2em] px-6 py-3 transition-all duration-300 hover:border-paper hover:text-paper"
       >
-        Get in touch
+        <span data-copy-label>Get in touch</span>
       </button>
     </div>
   </div>
 </div>
 
 <script>
-  const btnStrip = document.getElementById('copy-email-strip');
-  btnStrip?.addEventListener('click', () => {
-    const email = btnStrip.getAttribute('data-email') || "";
-    navigator.clipboard.writeText(email);
-    
-    const originalText = btnStrip.innerText;
-    btnStrip.innerText = "Copied!";
-    
-    // Open mail client
-    setTimeout(() => {
-      window.location.href = `mailto:${email}`;
-    }, 100);
+  import { attachCopy } from '../lib/clipboard';
 
-    setTimeout(() => {
-      btnStrip.innerText = originalText;
-    }, 2000);
-  });
+  attachCopy('copy-email-strip', { value: site.email, openMailto: true });
 </script>

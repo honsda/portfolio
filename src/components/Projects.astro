@@ -1,49 +1,68 @@
 ---
 import ProjectCard from './ProjectCard.svelte';
 
+const base = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL;
+
 const projects = [
   {
     num: "01",
-    featured: true,
-    title: "LexiJawa",
-    desc: "A Svelte web app that converts Latin-script text into Aksara Jawa, also a learning platform to learn the script. Built from scratch, handles the full character mapping logic in TypeScript.",
-    tags: ["Astro", "Svelte", "TypeScript", "Language Tools"],
-    link: "https://honsda.github.io/LexiJawa"
+    title: "kmap",
+    desc: "An interactive kanji radical map. Start from a basic radical and watch an evolution tree grow across an infinite canvas while learning how kanji are composed.",
+    tags: ["Svelte", "Infinite Canvas", "Education"],
+    link: "https://honsda.github.io/kmap/",
+    thumb: `${base}/projects/kmap.svg`
   },
   {
     num: "02",
-    title: "Shapes & States",
-    desc: "A real-time multiplayer political simulator with economic, diplomatic, and war mechanics. I led the frontend and contributed to the game design, built collaboratively.",
-    tags: ["Astro", "Frontend", "Game Design", "UI/UX"],
-    link: "https://shapes-and-states.vercel.app"
+    title: "Bausastra Jawa",
+    desc: "A mapped-out Javanese dictionary covering ngoko, krama, and kawi with Indonesian and English glosses plus Aksara Jawa. Python scraper, Flask API, PostgreSQL/SQLite, and a Svelte interface.",
+    tags: ["Python", "Flask", "Svelte", "PostgreSQL"],
+    link: "https://github.com/honsda/bausastra-jawa"
   },
   {
     num: "03",
-    title: "OSIS School Website",
-    desc: "Production website for the student organization of FIWA School. Designed in the process, built and deployed from scratch.",
-    tags: ["Svelte", "Figma", "UI Design"],
-    link: "https://osis.fiwaschool.com"
+    title: "MusHy",
+    desc: "A Raspberry Pi fungal growth forecast dashboard. Reads DHT22 temperature/humidity and BH1750 lux sensors, computes a Fungal Growth Potential Index, ranks species suitability, and serves spatial heatmaps over Wi-Fi or Bluetooth.",
+    tags: ["Python", "Raspberry Pi", "Sensors", "Dashboard"],
+    link: "https://github.com/honsda/mushy",
+    thumb: `${base}/projects/mushy-heatmap.png`
   },
   {
     num: "04",
-    title: "Event Committee Websites",
-    desc: "Frontend & UI/UX lead for multiple live school events. Figma mockup to deployed site, real deadlines, real audiences.",
-    tags: ["Figma", "React", "UI/UX"],
-    link: "https://github.com/mage-its"
+    title: "Self-Balancing Robot",
+    desc: "A two-wheeled self-balancing robot built on ESP32-S3 with FreeRTOS, an MPU6050 IMU, DRV8833 motor drivers, and PID tuning to keep itself upright.",
+    tags: ["C++", "ESP32", "FreeRTOS", "Control Systems"],
+    link: "https://github.com/honsda/FP-Embed-SelfBalancingRobot-Kelompok07",
+    thumb: `${base}/projects/self-balancing-robot.png`
   },
   {
     num: "05",
-    title: "OAWikiBot",
-    desc: "A JavaScript bot bridging three platforms — Miraheze wiki API, Discord, and a Minecraft bot — into one integrated system for the OpenAnarchy community.",
-    tags: ["JavaScript", "Bot Dev", "API Integration", "Discord", "Minecraft"],
-    link: "https://github.com/honsda/oawikibot-crab"
+    title: "Reeman",
+    desc: "Robot serial telemetry plus navigation, SLAM, and replanning tooling — a control client, nav stack, and a live studio for watching and steering an autonomous robot.",
+    tags: ["Python", "Robotics", "SLAM", "Telemetry"],
+    link: "https://github.com/honsda/reeman-ml"
   },
   {
     num: "06",
-    title: "Minecraft Modding",
-    desc: "Built utility mods for Minecraft including a map data exporter for the Age of History 2 community. Early work that required reading game internals and understanding low-level data structures.",
-    tags: ["Java", "Modding", "Data Tools", "Minecraft", "Fabric"],
-    link: "https://github.com/honsda"
+    title: "Sinau",
+    desc: "A Svelte translator and learning guide that turns Latin-script text into Aksara Jawa, handling the full character-mapping logic from the ground up.",
+    tags: ["Svelte", "Vite", "Language Tools", "Aksara Jawa"],
+    link: "https://honsda.github.io/sinau/"
+  },
+  {
+    num: "07",
+    title: "Javanese Keyboard Correction",
+    desc: "A SvelteKit keyboard correction and spell-check system for Javanese script, built to catch and fix input mistakes as people type in Aksara Jawa.",
+    tags: ["SvelteKit", "Spellcheck", "Aksara Jawa"],
+    link: "https://github.com/honsda/javanese-keyboard-correction"
+  },
+  {
+    num: "08",
+    title: "Stereo Vision Measurement",
+    desc: "A Python computer-vision project that calibrates a stereo camera and measures a subject's height and the dimensions of a held object in centimeters, with error evaluation against manual ground truth.",
+    tags: ["Python", "OpenCV", "NumPy", "Computer Vision"],
+    link: "https://github.com/honsda/pcv-proj-2",
+    thumb: `${base}/projects/stereo-vision.jpg`
   }
 ];
 ---
@@ -55,7 +74,7 @@ const projects = [
     work.
   </h2>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
     {projects.map((project) => (
       <ProjectCard 
         client:visible
@@ -64,6 +83,7 @@ const projects = [
         desc={project.desc}
         tags={project.tags}
         link={project.link}
+        thumb={project.thumb}
         featured={project.featured}
       />
     ))}

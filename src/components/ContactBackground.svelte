@@ -138,7 +138,7 @@
   }
 
   .word {
-    font-family: 'Zen Old Mincho', serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 900;
     text-transform: lowercase;
     letter-spacing: -0.05em;

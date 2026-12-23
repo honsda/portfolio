@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import ContactBackground from './ContactBackground.svelte';
+import { site } from '../data/site';
 ---
 <section id="contact" class="relative overflow-hidden w-full py-48 border-t border-white/5">
   <ContactBackground client:visible />
@@ -14,12 +15,12 @@ import ContactBackground from './ContactBackground.svelte';
     </h2>
 
     <p class="font-mono text-[10px] text-[#aaaaaa] leading-[1.9] mb-12 fade-up max-w-lg">
-      frontend development, UI/UX, spatial web. Based in Surabaya, Indonesia. Always open to new opportunities and collaborations, so don't hesitate to reach out.
+      Have a project in mind or just want to say hi? Always open to new opportunities and collaborations.
     </p>
 
     <div class="flex flex-col sm:flex-row items-center gap-4 fade-up mb-4 w-full sm:w-auto">
       <a 
-        href="https://github.com/honsda" 
+        href={site.github} 
         target="_blank" 
         rel="noopener noreferrer"
         class="bg-paper text-ink-black font-mono text-[9px] uppercase tracking-[0.2em] px-10 py-4 transition-colors duration-300 hover:bg-paper-mid w-full sm:w-auto flex items-center justify-center gap-2"
@@ -29,47 +30,39 @@ import ContactBackground from './ContactBackground.svelte';
       </a>
       <button 
         id="copy-email-contact"
-        data-email="moehd.abdullah@gmail.com"
+        data-email={site.email}
         class="border border-paper-ghost text-paper-ghost font-mono text-[9px] uppercase tracking-[0.2em] px-10 py-4 transition-all duration-300 hover:border-paper hover:text-paper w-full sm:w-auto flex items-center justify-center gap-2"
       >
         <Icon name="iconoir:mail" class="w-4 h-4" />
-        <span>Email me</span>
+        <span data-copy-label>Email me</span>
       </button>
     </div>
 
     <script>
-      const btn = document.getElementById('copy-email-contact');
-      btn?.addEventListener('click', () => {
-        const email = btn.getAttribute('data-email') || "";
-        navigator.clipboard.writeText(email);
-        
-        const emailSpan = btn.querySelector('span');
-        
-        const originalText = "Email me";
-        if (emailSpan) emailSpan.innerText = "Copied!";
-        
-        // Open mail client
-        setTimeout(() => {
-          window.location.href = `mailto:${email}`;
-        }, 100);
+      import { attachCopy } from '../lib/clipboard';
+      import { site } from '../data/site';
 
-        setTimeout(() => {
-          if (emailSpan) emailSpan.innerText = originalText;
-        }, 2000);
-      });
+      attachCopy('copy-email-contact', { value: site.email, openMailto: true });
     </script>
 
-    <a 
-      href="https://discord.gg/pj4f68tj"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="group grid place-items-center border border-[#5865F2]/30 text-[#5865F2]/70 font-mono text-[9px] uppercase tracking-[0.2em] px-10 py-4 transition-all duration-300 hover:border-[#5865F2] hover:text-[#5865F2] fade-up w-full sm:w-auto"
+    <button
+      id="copy-discord"
+      type="button"
+      title="Copy Discord username"
+      class="group grid place-items-center cursor-pointer border border-[#5865F2]/30 text-[#5865F2]/70 font-mono text-[9px] uppercase tracking-[0.2em] px-10 py-4 transition-all duration-300 hover:border-[#5865F2] hover:text-[#5865F2] fade-up w-full sm:w-auto"
     >
-      <div class="col-start-1 row-start-1 flex items-center gap-2 group-hover:invisible">
+      <span class="col-start-1 row-start-1 flex items-center gap-2 group-hover:invisible">
         <Icon name="iconoir:discord" class="w-4 h-4" />
-        <span>Discord</span>
-      </div>
-      <span class="col-start-1 row-start-1 invisible group-hover:visible lowercase">honsda</span>
-    </a>
+        <span data-copy-label>Discord</span>
+      </span>
+      <span data-copy-hint class="col-start-1 row-start-1 invisible group-hover:visible lowercase">{site.discord}</span>
+    </button>
+
+    <script>
+      import { attachCopy } from '../lib/clipboard';
+      import { site } from '../data/site';
+
+      attachCopy('copy-discord', { value: site.discord });
+    </script>
   </div>
 </section>
